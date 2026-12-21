@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>For Ananna ♡</title>
+<style>
+:root{color-scheme:dark;--pink:#f2b8cc;--muted:#a99aa1}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050505;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 45%,#24151d 0%,#0b080a 45%,#030303 100%);transition:opacity 1.2s ease,visibility 1.2s}
+#intro:before,#intro:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d99ab533;border-radius:50%;animation:pulse 5s ease-in-out infinite}
+#intro:after{width:310px;height:310px;animation-delay:1.3s}
+.intro-inner{position:relative;z-index:1;max-width:520px}
+.eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#d9aabd}
+h1{font-size:clamp(36px,8vw,66px);font-weight:400;line-height:1.05;margin:22px 0 14px}
+.intro-copy{font:13px/1.9 Arial,sans-serif;letter-spacing:.08em;color:#c8b9bf;margin:0 auto 30px}
+#openBtn{border:1px solid #dba9bc;background:transparent;color:#f6dce6;padding:14px 25px;border-radius:999px;letter-spacing:.14em;text-transform:uppercase;font:10px Arial,sans-serif;cursor:pointer;transition:.3s}
+#openBtn:hover{background:#f2b8cc;color:#160b10;box-shadow:0 0 35px #f2b8cc55}
+#main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 16px 30px;opacity:0;transform:translateY(15px);transition:opacity 1.5s ease,transform 1.5s ease}
+#main.show{opacity:1;transform:none}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#c69aaa;margin-bottom:15px}
+h2{font-size:clamp(28px,6vw,48px);font-weight:400;margin:0 0 8px;text-align:center}
+.subtitle{font:12px Arial,sans-serif;letter-spacing:.12em;color:#b7aab0;margin:0 0 22px;text-align:center}
+.art-frame{width:min(94vw,720px);max-height:65svh;display:grid;place-items:center;position:relative}
+.art-frame:before{content:"";position:absolute;inset:-9px;border:1px solid #d7a9bb33;pointer-events:none}
+.art-frame img{display:block;width:100%;height:100%;max-height:65svh;object-fit:contain;filter:contrast(1.06);animation:appear 2.2s ease both}
+.eyelid{position:absolute;z-index:2;display:block;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,#080708 0%,#151015 72%,#c9b8bf 100%);
+  border-radius:0 0 55% 55%;transform:scaleY(0);transform-origin:top;
+  box-shadow:0 2px 5px #000b}
+.left-eye{left:44.5%;top:27.5%;width:15%;height:5.2%}
+.right-eye{left:68%;top:26.3%;width:12%;height:5.2%}
+.art-frame.blink .eyelid{animation:eyeBlink .42s ease-in-out 1}
+@keyframes eyeBlink{0%,100%{opacity:0;transform:scaleY(0)}35%,68%{opacity:.98;transform:scaleY(1)}}
+.note{font:13px/1.8 Arial,sans-serif;color:#c9bbc1;text-align:center;margin:22px 0 14px;max-width:520px}
+.signature{font-size:19px;color:#f0c6d5;letter-spacing:.04em}
+.controls{display:flex;align-items:center;gap:12px;margin-top:17px}
+.sound{background:none;border:1px solid #6e5661;color:#d9bdc8;border-radius:99px;padding:9px 14px;font:10px Arial,sans-serif;letter-spacing:.12em;cursor:pointer}
+.heart{color:#e6a9c0;animation:beat 1.8s ease-in-out infinite;display:inline-block}
+.hidden{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.18}50%{transform:scale(1.08);opacity:.5}}
+@keyframes appear{from{opacity:0;filter:blur(8px) contrast(1.1)}to{opacity:1;filter:blur(0) contrast(1.06)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@media(max-height:700px){#main{padding-top:14px}.art-frame,.art-frame img{max-height:53svh}.note{margin:13px 0 8px}}
+</style>
+</head>
+<body>
+<section id="intro" aria-label="A surprise for Ananna">
+  <div class="intro-inner">
+    <div class="eyebrow">a little something, made with love</div>
+    <h1>For the girl<br>who makes my world softer.</h1>
+    <p class="intro-copy">I saved a little surprise for you.<br>Open it when you're ready, wifey.</p>
+    <button id="openBtn">Open your surprise&nbsp; ♡</button>
+  </div>
+</section>
+
+<main id="main">
+  <div class="kicker">one of a kind · just like you</div>
+  <h2>My favourite work of art.</h2>
+  <p class="subtitle">A little portrait, made only for Ananna</p>
+  <div class="art-frame" id="portraitFrame">
+    <img src="assets/ananna-ascii-portrait.png" alt="ASCII-style portrait made for Ananna">
+    <span class="eyelid left-eye" aria-hidden="true"></span>
+    <span class="eyelid right-eye" aria-hidden="true"></span>
+  </div>
+  <p class="note">Even a thousand little characters could never capture<br>how beautiful you are to me.</p>
+  <div class="signature">For my wifey, Ananna <span class="heart">♥</span></div>
+  <div class="controls"><button class="sound" id="soundBtn">♫ TURN ON SOFT AMBIENCE</button></div>
+</main>
+<script>
+const intro=document.getElementById('intro'), main=document.getElementById('main');
+document.getElementById('openBtn').addEventListener('click',()=>{
+  intro.classList.add('hidden'); main.classList.add('show');
+  // A tiny, one-time blink after the portrait has had a moment to appear.
+  window.setTimeout(()=>document.getElementById('portraitFrame').classList.add('blink'), 6500);
+});
+let audioCtx=null,osc1=null,osc2=null,gain=null,playing=false;
+const soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',()=>{
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    osc1=audioCtx.createOscillator(); osc2=audioCtx.createOscillator();
+    gain=audioCtx.createGain(); const filter=audioCtx.createBiquadFilter();
+    osc1.type='sine'; osc2.type='sine'; osc1.frequency.value=174.61; osc2.frequency.value=220;
+    osc2.detune.value=5; filter.type='lowpass'; filter.frequency.value=500;
+    gain.gain.value=0; osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    osc1.start(); osc2.start();
+  }
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  playing=!playing;
+  gain.gain.cancelScheduledValues(audioCtx.currentTime);
+  gain.gain.setTargetAtTime(playing?0.025:0,audioCtx.currentTime,0.8);
+  soundBtn.textContent=playing?'♫ SOFT AMBIENCE ON · MUTE':'♫ TURN ON SOFT AMBIENCE';
+});
+</script>
+</body>
+</html>
